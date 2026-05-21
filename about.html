@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Aura Jewelry</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* Theme Configurations */
+        body {
+            --primary-gold: #D4AF37;
+            --dark-bg: #000000;
+            --card-bg: #111111;
+            
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg) !important;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: var(--dark-bg) !important;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .navbar-brand, .nav-link, .navbar-icon {
+            color: #fff !important;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .navbar-icon:hover {
+            color: var(--primary-gold) !important;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 5rem 0 3rem 0;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('img/carsel-img/carl-img 1.webp') no-repeat center center/cover;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .page-header h1 {
+            color: var(--primary-gold);
+            font-weight: 300;
+            letter-spacing: 3px;
+            font-size: calc(2rem + 1.8vw);
+        }
+
+        /* Story Section Image */
+        .story-img-container {
+            border: 1px solid #222;
+            padding: 10px;
+            border-radius: 4px;
+            transition: border-color 0.4s ease;
+        }
+        .story-img-container:hover {
+            border-color: var(--primary-gold);
+        }
+        .story-img-container img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        /* Core Values Cards */
+        .value-card {
+            background-color: var(--card-bg);
+            border: 1px solid #222;
+            padding: 2.5rem 1.5rem;
+            border-radius: 4px;
+            text-align: center;
+            height: 100%;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .value-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-gold);
+        }
+        .value-icon {
+            color: var(--primary-gold);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .value-card h4 {
+            font-weight: 500;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        /* Luxury Interactive Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 1rem;
+        }
+        /* Vertical center line */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: #222;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+        /* Custom gold dots on line */
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: var(--dark-bg);
+            border: 3px solid var(--primary-gold);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            transition: background-color 0.3s ease;
+        }
+        .left-box { left: 0; }
+        .right-box { left: 50%; }
+        .right-box::after { left: -8px; }
+        
+        .timeline-content {
+            padding: 1.5rem;
+            background-color: var(--card-bg);
+            position: relative;
+            border-radius: 4px;
+            border: 1px solid #222;
+            transition: border-color 0.3s ease;
+        }
+        .timeline-container:hover .timeline-content {
+            border-color: var(--primary-gold);
+        }
+        .timeline-container:hover::after {
+            background-color: var(--primary-gold);
+        }
+        .timeline-date {
+            color: var(--primary-gold);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Timeline Responsiveness Media Query */
+        @media screen and (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .timeline-container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-container::after {
+                left: 23px;
+                right: auto;
+            }
+            .right-box { left: 0%; }
+            .story-img-container img { height: 300px; }
+        }
+
+        /* Section Global Heading */
+        .section-title {
+            text-align: center;
+            margin: 5rem 0 3rem 0;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--primary-gold);
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: var(--dark-bg) !important;
+            color: #bbb;
+            padding: 3rem 0 1rem 0;
+            border-top: 1px solid #1a1a1a;
+            margin-top: 5rem;
+        }
+        footer h5 {
+            color: var(--primary-gold) !important;
+            font-weight: 500;
+        }
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: var(--primary-gold) !important;
+        }
+        .social-icons a {
+            color: #bbb;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            display: inline-block;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .social-icons a:hover {
+            color: var(--primary-gold) !important;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fs-3" href="#">AURA <span style="color: #D4AF37;">Jewelry</span></a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mx-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="collection.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="feedback.html">feedback</a></li>
+                </ul>
+                <div class="d-flex">
+                    <a href="#" class="navbar-icon me-3"><i class="fas fa-user"></i></a>
+                    <a href="cart.html" class="navbar-icon"><i class="fas fa-shopping-cart"></i> <span class="badge bg-danger cart-count" style="font-size: 0.6rem;">0</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header Background Title Wrap -->
+    <header class="page-header">
+        <div class="container px-3">
+            <h1>The House Of Aura</h1>
+            <p class="text-light opacity-75 small">Engineering pure gold and diamonds into artistic expressions since 2018.</p>
+        </div>
+    </header>
+
+    <!-- Brand Story Section Grid -->
+    <main class="container my-5 px-3">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <h2 class="mb-4" style="color: var(--primary-gold); font-weight: 400;">Our Legacy & Philosophy</h2>
+                <p class="text lead" style="font-size: 1.1rem;">At Aura Jewelry, we believe that jewelry isn't just an accessory—it is a personal monument of timeless memory, love, and fine artistry.</p>
+                <p class="text">Every piece is carefully envisioned by our dedicated designers and crafted manually by master goldsmiths. By merging classic heirloom techniques with sophisticated clean geometric structures, we create modern statements of luxury that stand resiliently against time.</p>
+                <p class="text">We source conflict-free pristine precious diamonds, deep natural gemstones, and verified pure 22k and 24k yellow gold frames to maintain absolute unmatched purity standards.</p>
+            </div>
+            <div class="col-lg-6">
+                <div class="story-img-container">
+                    <!-- Replace with your brand image placeholder path -->
+                    <img src="img/carsel-img/coll-img-1.webp" alt="Goldsmith Crafting Jewelry">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Core Brand Values Section Grid Layout -->
+    <section class="container mb-5 px-3">
+        <h2 class="section-title">Our Foundational Values</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="value-card">
+                    <i class="fas fa-gem value-icon"></i>
+                    <h4>Absolute Purity</h4>
+                    <p class="text small mb-0">Every gram of gold and point of diamond comes with certified hallmarked authentication papers tracking its premium quality status.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="value-card">
+                    <i class="fas fa-hammer value-icon"></i>
+                    <h4>Master Craftsmanship</h4>
+                    <p class="text small mb-0">Our local artisans spend hours detailing textures, secure gemstone settings, and polishing frames for structural perfection.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="value-card">
+                    <i class="fas fa-leaf value-icon"></i>
+                    <h4>Ethical Sourcing</h4>
+                    <p class="text small mb-0">We explicitly commit to working with ethical mines protecting human labor rights and implementing eco-friendly extraction laws.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive History Timeline Section -->
+    <section class="container mb-5 px-3">
+        <h2 class="section-title">The Evolution Timeline</h2>
+        <div class="timeline">
+            
+            <!-- Timeline Item 1 -->
+            <div class="timeline-container left-box">
+                <div class="timeline-content">
+                    <div class="timeline-date">2018</div>
+                    <h5>The Spark of Aura</h5>
+                    <p class="text small mb-0">Opened our first private boutique studio workspace in Karachi, designing exclusive custom engagement bands for private collectors.</p>
+                </div>
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="timeline-container right-box">
+                <div class="timeline-content">
+                    <div class="timeline-date">2021</div>
+                    <h5>Showroom Expansion</h5>
+                    <p class="text small mb-0">Moved out into a flagship state-of-the-art brick-and-mortar storefront luxury gallery, opening access to bridal statement sets.</p>
+                </div>
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="timeline-container left-box">
+                <div class="timeline-content">
+                    <div class="timeline-date">2024</div>
+                    <h5>Going Digital</h5>
+                    <p class="text small mb-0">Engineered our modern dark web experience to securely process online orders, complete with nationwide insured delivery networks.</p>
+                </div>
+            </div>
+
+            <!-- Timeline Item 4 -->
+            <div class="timeline-container right-box">
+                <div class="timeline-content">
+                    <div class="timeline-date">2026</div>
+                    <h5>Global Craft Standards</h5>
+                    <p class="text small mb-0">Recognized locally for sustainable sourcing frameworks, launching export lines into Middle Eastern networks.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container px-4">
+            <div class="row g-4 text-center text-md-start">
+                <div class="col-md-4">
+                    <h5>AURA Jewelry</h5>
+                    <p class="text mt-3">Crafting timeless memories with precision and elegance. Discover your perfect piece today.</p>
+                    <div class="social-icons mt-4 justify-content-center justify-content-md-start d-flex">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 footer-links">
+                    <h5>Quick Links</h5>
+                    <div class="mt-3">
+                        <a href="index.html">Home</a>
+                        <a href="collection.html">Shop Collections</a>
+                        <a href="#">Shipping Policy</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5>Newsletter</h5>
+                    <p class="text mt-3">Subscribe to receive updates, access to exclusive deals, and more.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control bg-dark text-light border-secondary" placeholder="Enter your email">
+                        <button class="btn btn-success" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <div class="text-center mt-3 text">
+                <small>&copy; 2026 Aura Jewelry. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            $(window).on('scroll', function() {
+                $('.value-card, .timeline-content').each(function() {
+                    let elementTop = $(this).offset().top;
+                    let windowBottom = $(window).scrollTop() + $(window).height();
+                    
+                    if (windowBottom > elementTop + 50) {
+                        $(this).css('opacity', '1');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

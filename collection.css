@@ -1,0 +1,179 @@
+/* Theme Configurations */
+        body {
+            --primary-gold: #D4AF37;
+            --dark-bg: #000000;
+            --card-bg: #111111;
+            
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg) !important;
+            color: #ffffff;
+            overflow-x: hidden; /* Prevents unwanted horizontal scrolling on mobile */
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: var(--dark-bg) !important;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .navbar-brand, .nav-link, .navbar-icon {
+            color: #fff !important;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .navbar-icon:hover {
+            color: var(--primary-gold) !important;
+        }
+
+        /* Page Header responsive text sizes */
+        .page-header {
+            padding: 3rem 0 1.5rem 0;
+            text-align: center;
+        }
+        .page-header h1 {
+            color: var(--primary-gold);
+            font-weight: 300;
+            letter-spacing: 2px;
+            font-size: calc(1.8rem + 1.5vw); /* Scale smoothly across mobile to desktop */
+        }
+
+        /* Sidebar Filter Panel */
+        .filter-sidebar {
+            background-color: var(--card-bg);
+            border: 1px solid #222;
+            padding: 1.5rem;
+            border-radius: 4px;
+        }
+        .filter-title {
+            color: var(--primary-gold);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #222;
+            padding-bottom: 0.5rem;
+        }
+        .form-check-input:checked {
+            background-color: var(--primary-gold);
+            border-color: var(--primary-gold);
+        }
+
+        /* Mobile Filter Toggle Button */
+        .mobile-filter-btn {
+            background-color: var(--card-bg);
+            color: var(--primary-gold);
+            border: 1px solid var(--primary-gold);
+            width: 100%;
+            padding: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .mobile-filter-btn:hover, .mobile-filter-btn:focus {
+            background-color: var(--primary-gold);
+            color: #000;
+        }
+
+        /* Product Cards & Responsiveness */
+        .card-wrapper {
+            transition: all 0.4s ease;
+        }
+        .card {
+            background-color: var(--card-bg) !important;
+            border: 1px solid #222 !important;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-gold) !important;
+        }
+        .card-img-top {
+            height: 260px;
+            object-fit: cover;
+        }
+        
+        /* Smooth image height matching on smaller breakpoints */
+        @media (max-width: 576px) {
+            .card-img-top {
+                height: 220px;
+            }
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: #ffffff !important;
+            font-size: 1.05rem;
+        }
+        .card-text.text-muted {
+            color: #aaaaaa !important;
+        }
+        .price {
+            color: var(--primary-gold) !important;
+            font-size: 1.15rem;
+            font-weight: bold;
+        }
+        .btn-gold {
+            background-color: var(--primary-gold) !important;
+            color: #000000 !important; 
+            font-weight: 600;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+        .btn-gold:hover {
+            background-color: #f1c40f !important;
+        }
+
+        /* Footer Section Styling */
+        footer {
+            background-color: var(--dark-bg) !important;
+            color: #bbb;
+            padding: 3rem 0 1rem 0;
+            border-top: 1px solid #1a1a1a;
+            margin-top: 5rem;
+        }
+        footer h5 {
+            color: var(--primary-gold) !important;
+            font-weight: 500;
+        }
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: var(--primary-gold) !important;
+        }
+        .social-icons a {
+            color: #bbb;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            display: inline-block;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .social-icons a:hover {
+            color: var(--primary-gold) !important;
+            transform: translateY(-3px);
+        }
+        
+        /* Empty State Warning */
+        #no-products {
+            display: none;
+            color: #aaa;
+            text-align: center;
+            padding: 3rem;
+            font-size: 1.2rem;
+        }
+
+        /* Responsive Visibility Controls for Filter Panel */
+        @media (min-width: 768px) {
+            .filter-collapse {
+                display: block !important; /* Always open on desktop tablets */
+            }
+            .mobile-filter-btn {
+                display: none; /* Hide the filter trigger button on desktop */
+            }
+            .filter-sidebar {
+                position: sticky;
+                top: 90px; /* Sticks to window view on scroll */
+            }
+        }

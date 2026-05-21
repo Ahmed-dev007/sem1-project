@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Aura Jewelry</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        body {
+            --primary-gold: #D4AF37;
+            --dark-bg: #000000;
+            --card-bg: #111111;
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg) !important;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: var(--dark-bg) !important;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .navbar-brand,
+        .nav-link,
+        .navbar-icon {
+            color: #fff !important;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover,
+        .navbar-icon:hover {
+            color: var(--primary-gold) !important;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 4rem 0 2rem 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            color: var(--primary-gold);
+            font-weight: 300;
+            letter-spacing: 2px;
+            font-size: calc(1.8rem + 1.5vw);
+        }
+
+        /* Contact Cards */
+        .contact-info-box {
+            background-color: var(--card-bg);
+            border: 1px solid #222;
+            padding: 1.5rem;
+            border-radius: 4px;
+            height: 100%;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-info-box:hover {
+            border-color: var(--primary-gold);
+        }
+
+        .info-icon {
+            color: var(--primary-gold);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Form Styling */
+        .contact-form-container {
+            background-color: var(--card-bg);
+            border: 1px solid #222;
+            padding: 2.5rem;
+            border-radius: 4px;
+        }
+
+        .form-label {
+            color: var(--primary-gold);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            background-color: #050505 !important;
+            border: 1px solid #333 !important;
+            color: #ffffff !important;
+            border-radius: 4px;
+            padding: 10px 15px;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-gold) !important;
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.3) !important;
+        }
+
+        /* Map Styling */
+        .map-container {
+            border: 1px solid #222;
+            border-radius: 4px;
+            overflow: hidden;
+            height: 100%;
+            min-height: 450px;
+        }
+
+        .map-container iframe {
+            filter: invert(90%) hue-rotate(180deg) ssat(-20%) brightness(95%);
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .btn-gold {
+            background-color: var(--primary-gold) !important;
+            color: #000000 !important;
+            font-weight: 600;
+            border: none;
+            padding: 12px 30px;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: #f1c40f !important;
+            transform: translateY(-2px);
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: var(--dark-bg) !important;
+            color: #bbb;
+            padding: 3rem 0 1rem 0;
+            border-top: 1px solid #1a1a1a;
+            margin-top: 5rem;
+        }
+
+        footer h5 {
+            color: var(--primary-gold) !important;
+            font-weight: 500;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-gold) !important;
+        }
+
+        .social-icons a {
+            color: #bbb;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            display: inline-block;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-gold) !important;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fs-3" href="#">AURA <span style="color: #D4AF37;">Jewelry</span></a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mx-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="collection.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="feedback.html">feedback</a></li>
+                </ul>
+                <div class="d-flex">
+                    <a href="#" class="navbar-icon me-3"><i class="fas fa-user"></i></a>
+                    <a href="cart.html" class="navbar-icon"><i class="fas fa-shopping-cart"></i> <span class="badge bg-danger cart-count" style="font-size: 0.6rem;">0</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container px-3">
+            <h1>Get In Touch</h1>
+            <p class="text">Have a question or want to book a custom consultation? Drop us a message.</p>
+        </div>
+    </header>
+
+    <!-- Contact Info Cards Grid -->
+    <section class="container mb-5 px-3">
+        <div class="row g-4 text-center">
+            <div class="col-sm-6 col-lg-3">
+                <div class="contact-info-box">
+                    <i class="fas fa-map-marked-alt info-icon"></i>
+                    <h5>Our Showroom</h5>
+                    <p class="text small mb-0">Main Korangi Road, Phase 1, Karachi, Pakistan</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="contact-info-box">
+                    <i class="fas fa-phone-alt info-icon"></i>
+                    <h5>Call/WhatsApp</h5>
+                    <p class="text small mb-0">+92 300 1234567<br>+92 21 34567890</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="contact-info-box">
+                    <i class="fas fa-envelope info-icon"></i>
+                    <h5>Email Support</h5>
+                    <p class="text small mb-0">info@aurajewelry.com<br>sales@aurajewelry.com</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="contact-info-box">
+                    <i class="fas fa-clock info-icon"></i>
+                    <h5>Business Hours</h5>
+                    <p class="text small mb-0">Mon - Sat: 12:00 PM - 09:30 PM<br>Sunday: Closed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container mb-5 px-3">
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+                <div class="contact-form-container">
+                    <h3 class="mb-4" style="font-weight: 400; letter-spacing: 1px;">Send A Message</h3>
+
+                    <form id="contactForm" class="needs-validation" novalidate>
+                        <div class="row g-3">
+                            <div class="text col-md-6">
+                                <label for="userName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="userName" required
+                                    placeholder="Muhammad Ahmed">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="userPhone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="userPhone" required
+                                    placeholder="03xxxxxxxxx">
+                            </div>
+                            <div class="col-12">
+                                <label for="userEmail" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="userEmail" required
+                                    placeholder="name@email.com">
+                            </div>
+                            <div class="col-12">
+                                <label for="msgSubject" class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="msgSubject" required
+                                    placeholder="Custom Ring Consultation">
+                            </div>
+                            <div class="col-12">
+                                <label for="userMessage" class="form-label">Your Message</label>
+                                <textarea class="form-control" id="userMessage" rows="5" required
+                                    placeholder="Write your details here..."></textarea>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-gold w-100">Send Message <i
+                                        class="fas fa-paper-plane ms-2"></i></button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!11m18!1m12!1m3!1d115814.11651811804!2d67.03816766986297!3d24.89133857508316!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33eedda48d53d%3A0xe675f9ff12db20b!2sKarachi%2C%20Pakistan!5e0!3m2!1sen!2s!4v1716000000000!5m2!1sen!2s"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container px-4">
+            <div class="row g-4 text-center text-md-start">
+                <div class="col-md-4">
+                    <h5>AURA Jewelry</h5>
+                    <p class="text mt-3">Crafting timeless memories with precision and elegance. Discover your perfect
+                        piece today.</p>
+                    <div class="social-icons mt-4 justify-content-center justify-content-md-start d-flex">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 footer-links">
+                    <h5>Quick Links</h5>
+                    <div class="mt-3">
+                        <a href="index.html">Home</a>
+                        <a href="collections.html">Shop Collections</a>
+                        <a href="#">Shipping Policy</a>
+                        <a href="#">Contact Us</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5>Newsletter</h5>
+                    <p class="text mt-3">Subscribe to receive updates, access to exclusive deals, and more.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control bg-dark text-light border-secondary"
+                            placeholder="Enter your email">
+                        <button class="btn btn-gold" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <div class="text-center mt-3">
+                <small>&copy; 2026 Aura Jewelry. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+       $(document).ready(function () {
+
+    $('#contactForm').on('submit', function (e) {
+
+        e.preventDefault(); 
+
+        let form = this;
+
+        if (!form.checkValidity()) {
+            $(form).addClass('was-validated');
+            return;
+        }
+
+        let button = $(form).find('button[type="submit"]');
+
+        button.text('Sending...');
+        button.prop('disabled', true);
+
+        setTimeout(function () {
+
+            button.text('Message Sent Successfully!');
+            button.removeClass('btn-gold').addClass('btn-success text-white');
+
+            form.reset();
+            $(form).removeClass('was-validated');
+
+            setTimeout(function () {
+                button.text('Send Message');
+                button.removeClass('btn-success text-white').addClass('btn-gold');
+                button.prop('disabled', false);
+            }, 3000);
+
+        }, 1500);
+    });
+
+});
+    </script>
+</body>
+
+</html>

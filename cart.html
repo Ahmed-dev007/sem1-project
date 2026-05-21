@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Cart | Aura Jewelry</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        body {
+            --primary-gold: #D4AF37;
+            --dark-bg: #000000;
+            --card-bg: #111111;
+            
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg) !important;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Layout */
+        .navbar {
+            background-color: var(--dark-bg) !important;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .navbar-brand, .nav-link, .navbar-icon {
+            color: #fff !important;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .navbar-icon:hover {
+            color: var(--primary-gold) !important;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 4rem 0 2rem 0;
+        }
+        .page-header h1 {
+            color: var(--primary-gold);
+            font-weight: 300;
+            letter-spacing: 2px;
+            font-size: calc(1.8rem + 1.5vw);
+        }
+
+        .cart-table-container {
+            background-color: var(--card-bg);
+            border: 1px solid #222;
+            border-radius: 4px;
+            padding: 1.5rem;
+        }
+        .cart-table th {
+            color: var(--primary-gold);
+            font-weight: 500;
+            border-bottom: 2px solid #222;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        .cart-item-row {
+            border-bottom: 1px solid #1a1a1a;
+            transition: all 0.4s ease;
+        }
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border: 1px solid #333;
+            border-radius: 4px;
+        }
+        .product-title {
+            font-weight: 500;
+            margin-bottom: 0.2rem;
+        }
+        
+        .qty-control {
+            display: inline-flex;
+            border: 1px solid #333;
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: #050505;
+        }
+        .qty-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            padding: 5px 12px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .qty-btn:hover {
+            background-color: var(--primary-gold);
+            color: #000;
+        }
+        .qty-input {
+            width: 45px;
+            background: none;
+            border: none;
+            border-left: 1px solid #333;
+            border-right: 1px solid #333;
+            color: #ffffff;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .remove-item-btn {
+            color: #888;
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+            padding: 0;
+        }
+        .remove-item-btn:hover {
+            color: #dc3545;
+        }
+
+        .summary-card {
+            background-color: var(--card-bg);
+            border: 1px solid #222;
+            border-radius: 4px;
+            padding: 2rem;
+            position: sticky;
+            top: 100px;
+        }
+        .summary-card h3 {
+            color: var(--primary-gold);
+            font-weight: 400;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 1rem;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: #bbb;
+        }
+        .summary-total {
+            border-top: 1px solid #222;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .btn-gold {
+            background-color: var(--primary-gold) !important;
+            color: #000000 !important; 
+            font-weight: 600;
+            border: none;
+            padding: 12px 30px;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-gold:hover {
+            background-color: #f1c40f !important;
+            transform: translateY(-2px);
+        }
+
+        .empty-cart-view {
+            text-align: center;
+            padding: 5rem 2rem;
+            display: none;
+        }
+        .empty-cart-icon {
+            font-size: 4rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        @media screen and (max-width: 768px) {
+            .cart-table thead { display: none; }
+            .cart-item-row {
+                display: block;
+                padding: 1.5rem 0;
+                position: relative;
+            }
+            .cart-item-row td {
+                display: block;
+                border: none;
+                padding: 0.3rem 0;
+                text-align: right;
+            }
+            .cart-item-row td:first-child {
+                text-align: left;
+                float: left;
+                margin-right: 15px;
+                padding: 0;
+            }
+            .cart-item-row td.product-meta-cell {
+                text-align: left;
+                margin-bottom: 0.5rem;
+            }
+            .cart-item-row td::before {
+                content: attr(data-label);
+                float: left;
+                font-weight: 500;
+                color: var(--primary-gold);
+                font-size: 0.85rem;
+                text-transform: uppercase;
+            }
+            .cart-item-row td:first-child::before,
+            .cart-item-row td.product-meta-cell::before {
+                display: none;
+            }
+            .qty-control { margin-left: auto; }
+            .cart-item-row::after {
+                content: "";
+                display: table;
+                clear: both;
+            }
+        }
+
+        footer {
+            background-color: var(--dark-bg) !important;
+            color: #bbb;
+            padding: 3rem 0 1rem 0;
+            border-top: 1px solid #1a1a1a;
+            margin-top: 5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fs-3" href="#">AURA <span style="color: #D4AF37;">Jewelry</span></a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mx-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="collection.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="feedback.html">feedback</a></li>
+                </ul>
+                <div class="d-flex">
+                    <a href="#" class="navbar-icon me-3"><i class="fas fa-user"></i></a>
+                    <a href="cart.html" class="navbar-icon"><i class="fas fa-shopping-cart"></i> <span class="badge bg-danger cart-count" style="font-size: 0.6rem;">0</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Title  -->
+    <header class="page-header container px-3">
+        <h1>Your Shopping Cart</h1>
+        <p class="text mb-0">Review items before proceeding to secure payment checkout gates.</p>
+    </header>
+
+    <main class="container my-5 px-3">
+        
+        <div class="row g-4" id="activeCartView" style="display: none;">
+            
+            <div class="col-lg-8">
+                <div class="cart-table-container">
+                    <table class="table cart-table text-white mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th scope="col" style="width: 100px;">Product</th>
+                                <th scope="col">Details</th>
+                                <th scope="col" class="text-center">Price</th>
+                                <th scope="col" class="text-center">Quantity</th>
+                                <th scope="col" class="text-end">Total</th>
+                                <th scope="col" style="width: 50px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="cartItemsList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="summary-card">
+                    <h3>Order Summary</h3>
+                    
+                    <div class="mt-4">
+                        <div class="summary-row">
+                            <span>Cart Subtotal</span>
+                            <span id="subTotalVal">Rs. 0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping Costs</span>
+                            <span class="text-success fw-bold">FREE Delivery</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Taxation Estimate</span>
+                            <span>Rs. 0</span>
+                        </div>
+                        
+                        <div class="summary-row summary-total">
+                            <span>Grand Total</span>
+                            <span id="grandTotalVal" style="color: var(--primary-gold);">Rs. 0</span>
+                        </div>
+                        
+                        <button type="button" class="btn btn-gold w-100 mt-4 py-3">Secure Checkout <i class="fas fa-lock ms-2"></i></button>
+                        <a href="collection.html" class="d-block text-center mt-3 text small text-decoration-none">
+                            <i class="fas fa-arrow-left me-2"></i> Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Hidden Empty Cart State Fallback Template View Layout Structure -->
+        <div class="empty-cart-view" id="emptyCartFallback">
+            <i class="fas fa-shopping-bag empty-cart-icon"></i>
+            <h2 class="text-white fw-light mb-3">Your Cart is Currently Empty</h2>
+            <p class="text max-width-xs mx-auto mb-4">It looks like you haven't added any luxury pieces into your shopping cart list yet.</p>
+            <a href="collection.html" class="btn btn-gold px-5 py-3">Browse Our Collections</a>
+        </div>
+
+    </main>
+
+    <!-- Footer Area Block Layout -->
+    <footer>
+        <div class="container text-center">
+            <small>&copy; 2026 Aura Jewelry. All rights reserved.</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap & jQuery Framework Imports -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            
+            // Core Display Rendering Engine Loop
+            function displayCartItems() {
+                let cart = JSON.parse(localStorage.getItem('aura_cart')) || [];
+                let cartTableBody = $('#cartItemsList');
+                
+                cartTableBody.empty();
+                
+                // FORCE RESET: If nothing has been added yet, instantly kill the layout view panels
+                if (!cart || cart.length === 0) {
+                    $('#activeCartView').hide();
+                    $('#emptyCartFallback').show();
+                    $('.cart-navbar-badge').text('0');
+                    return;
+                }
+                
+                // Show items if they exist
+                $('#emptyCartFallback').hide();
+                $('#activeCartView').show();
+
+                cart.forEach((item, index) => {
+                    let rowHtml = `
+                        <tr class="cart-item-row" data-index="${index}" data-price="${item.price}">
+                            <td>
+                                <img src="${item.image}" class="cart-item-img" alt="${item.title}">
+                            </td>
+                            <td class="product-meta-cell">
+                                <h5 class="product-title text-white fs-6">${item.title}</h5>
+                                <span class="text-muted small">Premium Quality Selection</span>
+                            </td>
+                            <td class="text-center" data-label="Price">Rs. ${item.price.toLocaleString()}</td>
+                            <td data-label="Quantity">
+                                <div class="qty-control">
+                                    <button class="qty-btn dec-qty-btn" type="button"><i class="fas fa-minus small"></i></button>
+                                    <input type="text" class="qty-input" value="${item.quantity}" readonly>
+                                    <button class="qty-btn inc-qty-btn" type="button"><i class="fas fa-plus small"></i></button>
+                                </div>
+                            </td>
+                            <td class="text-end line-item-total" data-label="Total">Rs. ${(item.price * item.quantity).toLocaleString()}</td>
+                            <td class="text-end">
+                                <button class="remove-item-btn" title="Remove Item"><i class="far fa-trash-alt"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                    cartTableBody.append(rowHtml);
+                });
+
+                recalculateWholeCart();
+            }
+
+            // Calculations processing framework execution algorithm setups
+            function recalculateWholeCart() {
+                let cart = JSON.parse(localStorage.getItem('aura_cart')) || [];
+                let grandSubtotalSum = 0;
+                let activeItemsCounterCount = 0;
+                
+                cart.forEach(item => {
+                    grandSubtotalSum += (item.price * item.quantity);
+                    activeItemsCounterCount += item.quantity;
+                });
+                
+                $('#subTotalVal').text('Rs. ' + grandSubtotalSum.toLocaleString());
+                $('#grandTotalVal').text('Rs. ' + grandSubtotalSum.toLocaleString());
+                $('.cart-navbar-badge').text(activeItemsCounterCount);
+            }
+
+            // Increment handling binding controls updates 
+            $(document).on('click', '.inc-qty-btn', function() {
+                let itemIndex = $(this).closest('.cart-item-row').data('index');
+                let cart = JSON.parse(localStorage.getItem('aura_cart')) || [];
+                
+                if (cart[itemIndex].quantity < 10) { 
+                    cart[itemIndex].quantity += 1;
+                    localStorage.setItem('aura_cart', JSON.stringify(cart));
+                    displayCartItems(); 
+                }
+            });
+
+            // Decrement handling binding controls updates
+            $(document).on('click', '.dec-qty-btn', function() {
+                let itemIndex = $(this).closest('.cart-item-row').data('index');
+                let cart = JSON.parse(localStorage.getItem('aura_cart')) || [];
+                
+                if (cart[itemIndex].quantity > 1) {
+                    cart[itemIndex].quantity -= 1;
+                    localStorage.setItem('aura_cart', JSON.stringify(cart));
+                    displayCartItems();
+                }
+            });
+
+            // Row Item completely dropping action management routines
+            $(document).on('click', '.remove-item-btn', function() {
+                let targetedParentRow = $(this).closest('.cart-item-row');
+                let itemIndex = targetedParentRow.data('index');
+                let cart = JSON.parse(localStorage.getItem('aura_cart')) || [];
+                
+                targetedParentRow.css('transform', 'translateX(-30px)').css('opacity', '0');
+                
+                setTimeout(function() {
+                    cart.splice(itemIndex, 1); 
+                    localStorage.setItem('aura_cart', JSON.stringify(cart));
+                    displayCartItems(); 
+                }, 350);
+            });
+
+            // Run display checks immediately on layout mount
+            displayCartItems();
+        });
+    </script>
+</body>
+</html>

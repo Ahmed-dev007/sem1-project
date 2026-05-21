@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Collections | Aura Jewelry</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        body {
+            --primary-gold: #D4AF37;
+            --dark-bg: #000000;
+            --card-bg: #111111;
+            
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg) !important;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Layout */
+        .navbar {
+            background-color: var(--dark-bg) !important;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .navbar-brand, .nav-link, .navbar-icon {
+            color: #fff !important;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .navbar-icon:hover {
+            color: var(--primary-gold) !important;
+        }
+
+        /* Page Headers */
+        .page-header {
+            padding: 4rem 0 2rem 0;
+            text-align: center;
+        }
+        .page-header h1 {
+            color: var(--primary-gold);
+            font-weight: 300;
+            letter-spacing: 3px;
+            font-size: calc(2rem + 1.5vw);
+            text-transform: uppercase;
+        }
+
+        /* Dual Filter System Layout */
+        .filter-wrapper {
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            background-color: #080808;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #111;
+        }
+        .filter-group-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 1px solid #222;
+            color: #aaa;
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary-gold);
+            border-color: var(--primary-gold);
+            color: #000 !important;
+            font-weight: 500;
+        }
+
+        /* Product Cards */
+        .product-card {
+            background-color: var(--card-bg);
+            border: 1px solid #1c1c1c;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #333;
+        }
+        .product-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            background-color: #0a0a0a;
+        }
+        .product-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .product-card-img {
+            transform: scale(1.06);
+        }
+        
+        .product-card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .product-meta-tags {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+        }
+        .tag-category {
+            color: var(--primary-gold);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Specific Badges for Quality Tiers */
+        .badge-type {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .badge-original { background-color: rgba(212, 175, 55, 0.2); color: var(--primary-gold); border: 1px solid var(--primary-gold); }
+        .badge-semi-precious { background-color: rgba(52, 152, 219, 0.2); color: #3498db; border: 1px solid #3498db; }
+        .badge-artificial { background-color: rgba(149, 165, 166, 0.2); color: #95a5a6; border: 1px solid #95a5a6; }
+
+        .product-card-title {
+            font-size: 1.05rem;
+            font-weight: 400;
+            line-height: 1.4;
+            margin-bottom: 0.8rem;
+            color: #fff;
+        }
+
+        /* Inline Price Comparison Feature Box */
+        .price-comparison-box {
+            background-color: #0a0a0a;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 1.2rem;
+            font-size: 0.75rem;
+            border: 1px solid #161616;
+        }
+        .comp-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 0;
+            color: #777;
+        }
+        .comp-row.current-selection {
+            color: #fff;
+            font-weight: 600;
+        }
+        .comp-row.current-selection .comp-val {
+            color: var(--primary-gold);
+        }
+
+        .product-card-price {
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: #fff;
+            margin-top: auto;
+            margin-bottom: 1rem;
+        }
+
+        .btn-gold-outline {
+            background: transparent;
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+            font-weight: 500;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+        }
+        .btn-gold-outline:hover {
+            background-color: var(--primary-gold);
+            color: #000000;
+        }
+
+        footer {
+            background-color: var(--dark-bg) !important;
+            color: #bbb;
+            padding: 3rem 0 1rem 0;
+            border-top: 1px solid #1a1a1a;
+            margin-top: 6rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fs-3" href="#">AURA <span style="color: #D4AF37;">Jewelry</span></a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mx-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="collection.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="feedback.html">feedback</a></li>
+                </ul>
+                <div class="d-flex">
+                    <a href="#" class="navbar-icon me-3"><i class="fas fa-user"></i></a>
+                    <a href="cart.html" class="navbar-icon"><i class="fas fa-shopping-cart"></i> <span class="badge bg-danger cart-count" style="font-size: 0.6rem;">0</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="page-header container">
+        <h1>Our Masterpiece Collections</h1>
+        <p class="text max-width-xs mx-auto">Compare original diamonds and gold alongside high-fidelity semi-precious or casual artificial compositions.</p>
+    </header>
+
+    <main class="container my-4 px-3">
+        
+        <div class="filter-wrapper text-center">
+            <div class="mb-3">
+                <div class="filter-group-label">Filter Category</div>
+                <div class="filter-container" id="categoryFilterGroup">
+                    <button class="filter-btn active" data-filter="all">All Items</button>
+                    <button class="filter-btn" data-filter="rings">Rings</button>
+                    <button class="filter-btn" data-filter="bangles">Bangles &amp; Bracelets</button>
+                    <button class="filter-btn" data-filter="necklaces">Necklaces</button>
+                </div>
+            </div>
+            
+            <div>
+                <div class="filter-group-label">Quality Grade Type</div>
+                <div class="filter-container" id="typeFilterGroup">
+                    <button class="filter-btn active" data-type-filter="all">Show All Grades</button>
+                    <button class="filter-btn" data-type-filter="original">Original</button>
+                    <button class="filter-btn" data-type-filter="semi-precious">Semi Precious</button>
+                    <button class="filter-btn" data-type-filter="artificial">Artificial</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4" id="productsDisplayGrid">
+            
+            <!-- DESIGN 1: CLASSIC SOLITAIRE RING (ORIGINAL) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item-element" data-category="rings" data-jewelry-type="original">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&auto=format&fit=crop&q=80" class="product-card-img" alt="Solitaire Ring Gold">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta-tags">
+                            <span class="tag-category">Rings</span>
+                            <span class="badge-type badge-original">Original</span>
+                        </div>
+                        <h3 class="product-card-title">Aura Classic Solitaire Ring (Gold &amp; Diamond)</h3>
+                        <div class="price-comparison-box">
+                            <div class="comp-row current-selection"><span>Original:</span><span class="comp-val">Rs. 85,000</span></div>
+                            <div class="comp-row"><span>Semi Precious:</span><span>Rs. 24,000</span></div>
+                            <div class="comp-row"><span>Artificial:</span><span>Rs. 4,500</span></div>
+                        </div>
+                        <div class="product-card-price">Rs. 85,000</div>
+                        <button type="button" class="btn btn-gold-outline add-to-cart-trigger">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN 1: CLASSIC SOLITAIRE RING (SEMI PRECIOUS) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item-element" data-category="rings" data-jewelry-type="semi-precious">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=500&auto=format&fit=crop&q=80" class="product-card-img" alt="Solitaire Ring Silver Base">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta-tags">
+                            <span class="tag-category">Rings</span>
+                            <span class="badge-type badge-semi-precious">Semi Precious</span>
+                        </div>
+                        <h3 class="product-card-title">Aura Classic Solitaire Ring (Silver Base)</h3>
+                        <div class="price-comparison-box">
+                            <div class="comp-row"><span>Original:</span><span>Rs. 85,000</span></div>
+                            <div class="comp-row current-selection"><span>Semi Precious:</span><span class="comp-val">Rs. 24,000</span></div>
+                            <div class="comp-row"><span>Artificial:</span><span>Rs. 4,500</span></div>
+                        </div>
+                        <div class="product-card-price">Rs. 24,000</div>
+                        <button type="button" class="btn btn-gold-outline add-to-cart-trigger">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN 1: CLASSIC SOLITAIRE RING (ARTIFICIAL) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item-element" data-category="rings" data-jewelry-type="artificial">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1598560917505-59a3ad559071?w=500&auto=format&fit=crop&q=80" class="product-card-img" alt="Solitaire Ring Alloy">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta-tags">
+                            <span class="tag-category">Rings</span>
+                            <span class="badge-type badge-artificial">Artificial</span>
+                        </div>
+                        <h3 class="product-card-title">Aura Classic Solitaire Ring (Polish Alloy)</h3>
+                        <div class="price-comparison-box">
+                            <div class="comp-row"><span>Original:</span><span>Rs. 85,000</span></div>
+                            <div class="comp-row"><span>Semi Precious:</span><span>Rs. 24,000</span></div>
+                            <div class="comp-row current-selection"><span>Artificial:</span><span class="comp-val">Rs. 4,500</span></div>
+                        </div>
+                        <div class="product-card-price">Rs. 4,500</div>
+                        <button type="button" class="btn btn-gold-outline add-to-cart-trigger">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN 2: ETERNITY INFINITY BAND (ORIGINAL) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item-element" data-category="rings" data-jewelry-type="original">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1543294001-f7cbfe92237e?w=500&auto=format&fit=crop&q=80" class="product-card-img" alt="Infinity Band Platinum">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta-tags">
+                            <span class="tag-category">Rings</span>
+                            <span class="badge-type badge-original">Original</span>
+                        </div>
+                        <h3 class="product-card-title">Eternity Infinity Diamond Ring (Platinum)</h3>
+                        <div class="price-comparison-box">
+                            <div class="comp-row current-selection"><span>Original:</span><span class="comp-val">Rs. 95,000</span></div>
+                            <div class="comp-row"><span>Semi Precious:</span><span>Rs. 28,000</span></div>
+                            <div class="comp-row"><span>Artificial:</span><span>Rs. 3,800</span></div>
+                        </div>
+                        <div class="product-card-price">Rs. 95,000</div>
+                        <button type="button" class="btn btn-gold-outline add-to-cart-trigger">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN 2: ETERNITY INFINITY BAND (SEMI PRECIOUS) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item-element" data-category="rings" data-jewelry-type="semi-precious">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=500&auto=format&fit=crop&q=80" class="product-card-img" alt="Infinity Band Zirconia">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta-tags">
+                            <span class="tag-category">Rings</span>
+                            <span class="badge-type badge-semi-precious">Semi Precious</span>
+                        </div>
+                        <h3 class="product-card-title">Eternity Infinity Ring (Sterling Zirconia)</h3>
+                        <div class="price-comparison-box">
+                            <div class="comp-row"><span>Original:</span><span>Rs. 95,000</span></div>
+                            <div class="comp-row current-selection"><span>Semi Precious:</span><span class="comp-val">Rs. 28,000</span></div>
+                            <div class="comp-row"><span>Artificial:</span><span>Rs. 3,800</span></div>
+                        </div>
+                        <div class="product-card-price">Rs. 28,000</div>
+                        <button type="button" class="btn btn-gold-outline add-to-cart-trigger">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN 2: ETERNITY INFINITY BAND (ARTIFICIAL) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item-element" data-category="rings" data-jewelry-type="artificial">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=500&auto=format&fit=crop&q=80" class="product-card-img" alt="Infinity Band Gloss">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta-tags">
+                            <span class="tag-category">Rings</span>
+                            <span class="badge-type badge-artificial">Artificial</span>
+                        </div>
+                        <h3 class="product-card-title">Eternity Infinity Ring (Metallic Gloss Rim)</h3>
+                        <div class="price-comparison-box">
+                            <div class="comp-row"><span>Original:</span><span>Rs. 95,000</span></div>
+                            <div class="comp-row"><span>Semi Precious:</span><span>Rs. 28,000</span></div>
+                            <div class="comp-row current-selection"><span>Artificial:</span><span class="comp-val">Rs. 3,800</span></div>
+                        </div>
+                        <div class="product-card-price">Rs. 3,800</div>
+                        <button type="button" class="btn btn-gold-outline add-to-cart-trigger">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN 3: IMPERIAL FLORAL BANGLE (ORIGINAL) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item-element" data-category="bangles" data-jewelry-type="original">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&auto=format&fit=crop&q=80" class="product-card-img" alt="Imperial Bangle Solid Gold">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta-tags">
+                            <span class="tag-category">Bangles</span>
+                            <span class="badge-type badge-original">Original</span>
+                        </div>
+                        <h3 class="product-card-title">Imperial Floral Gold Bangle (22K Solid Gold)</h3>
+                        <div class="price-comparison-box">
+                            <div class="comp-row current-selection"><span>Original:</span><span class="comp-val">Rs. 145,000</span></div>
+                            <div class="comp-row"><span>Semi Precious:</span><span>Rs. 38,000</span></div>
+                            <div class="comp-row"><span>Artificial:</span><span>Rs. 6,200</span></div>
+                        </div>
+                        <div class="product-card-price">Rs. 145,000</div>
+                        <button type="button" class="btn btn-gold-outline add-to-cart-trigger">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN 3: IMPERIAL FLORAL BANGLE (SEMI PRECIOUS) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item-element" data-category="bangles" data-jewelry-type="semi-precious">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=500&auto=format&fit=crop&q=80" class="product-card-img" alt="Imperial Bangle Plated">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta-tags">
+                            <span class="tag-category">Bangles</span>
+                            <span class="badge-type badge-semi-precious">Semi Precious</span>
+                        </div>
+                        <h3 class="product-card-title">Imperial Floral Bangle (Gold Plated Silver)</h3>
+                        <div class="price-comparison-box">
+                            <div class="comp-row"><span>Original:</span><span>Rs. 145,000</span></div>
+                            <div class="comp-row current-selection"><span>Semi Precious:</span><span class="comp-val">Rs. 38,000</span></div>
+                            <div class="comp-row"><span>Artificial:</span><span>Rs. 6,200</span></div>
+                        </div>
+                        <div class="product-card-price">Rs. 38,000</div>
+                        <button type="button" class="btn btn-gold-outline add-to-cart-trigger">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN 3: IMPERIAL FLORAL BANGLE (ARTIFICIAL) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item-element" data-category="bangles" data-jewelry-type="artificial">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500&auto=format&fit=crop&q=80" class="product-card-img" alt="Imperial Bangle Polish">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta-tags">
+                            <span class="tag-category">Bangles</span>
+                            <span class="badge-type badge-artificial">Artificial</span>
+                        </div>
+                        <h3 class="product-card-title">Imperial Floral Bangle (Metallic Fashion Polish)</h3>
+                        <div class="price-comparison-box">
+                            <div class="comp-row"><span>Original:</span><span>Rs. 145,000</span></div>
+                            <div class="comp-row"><span>Semi Precious:</span><span>Rs. 38,000</span></div>
+                            <div class="comp-row current-selection"><span>Artificial:</span><span class="comp-val">Rs. 6,200</span></div>
+                        </div>
+                        <div class="product-card-price">Rs. 6,200</div>
+                        <button type="button" class="btn btn-gold-outline add-to-cart-trigger">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN 4: ROYAL TEARDROP BRACELET (ORIGINAL) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item-element" data-category="bangles" data-jewelry-type="original">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1611085583191-a3b1a3a35d61?w=500&auto=format&fit=crop&q=80" class="product-card-img" alt="Teardrop Gold">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta-tags">
+                            <span class="tag-category">Bangles</span>
+                            <span class="badge-type badge-original">Original</span>
+                        </div>
+                        <h3 class="product-card-title">Royal Emerald Teardrop Bracelet (Solid Gold)</h3>
+                        <div class="price-comparison-box">
+                            <div class="comp-row current-selection"><span>Original:</span><span class="comp-val">Rs. 185,000</span></div>
+                            <div class="comp-row"><span>Semi Precious:</span><span>Rs. 45,000</span></div>
+                            <div class="comp-row"><span>Artificial:</span><span>Rs. 7,500</span></div>
+                        </div>
+                        <div class="product-card-price">Rs. 185,000</div>
+                        <button type="button" class="btn btn-gold-outline add-to-cart-trigger">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN 4: ROYAL TEARDROP BRACELET (SEMI PRECIOUS) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item-element" data-category="bangles" data-jewelry-type="semi-precious">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500&auto=format&fit=crop&q=80" class="product-card-img" alt="Teardrop Silver">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta-tags">
+                            <span class="tag-category">Bangles</span>
+                            <span class="badge-type badge-semi-precious">Semi Precious</span>
+                        </div>
+                        <h3 class="product-card-title">Royal Emerald Bracelet (Chased Silver Base)</h3>
+                        <div class="price-comparison-box">
+                            <div class="comp-row"><span>Original:</span><span>Rs. 185,000</span></div>
+                            <div class="comp-row current-selection"><span>Semi Precious:</span><span class="comp-val">Rs. 45,000</span></div>
+                            <div class="comp-row"><span>Artificial:</span><span>Rs. 7,500</span></div>
+                        </div>
+                        <div class="product-card-price">Rs. 45,000</div>
+                        <button type="button" class="btn btn-gold-outline add-to-cart-trigger">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN 4: ROYAL TEARDROP BRACELET (ARTIFICIAL) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item-element" data-category="bangles" data-jewelry-type="artificial">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=500&auto=format&fit=crop&q=80" class="product-card-img" alt="Teardrop Custom">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta-tags">
+                            <span class="tag-category">Bangles</span>
+                            <span class="badge-type badge-artificial">Artificial</span>
+                        </div>
+                        <h3 class="product-card-title">Royal Emerald Bracelet (Rhinedust Custom Fit)</h3>
+                        <div class="price-comparison-box">
+                            <div class="comp-row"><span>Original:</span><span>Rs. 185,000</span></div>
+                            <div class="comp-row"><span>Semi Precious:</span><span>Rs. 45,000</span></div>
+                            <div class="comp-row current-selection"><span>Artificial:</span><span class="comp-val">Rs. 7,500</span></div>
+                        </div>
+                        <div class="product-card-price">Rs. 7,500</div>
+                        <button type="button" class="btn btn-gold-outline add-to-cart-trigger">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN 5: LUXURY DIAMOND CHOKER (ORIGINAL) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item-element" data-category="necklaces" data-jewelry-type="original">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&auto=format&fit=crop&q=80" class="product-card-img" alt="Diamond Choker">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta-tags">
+                            <span class="tag-category">Necklaces</span>
+                            <span class="badge-type badge-original">Original</span>
+                        </div>
+                        <h3 class="product-card-title">Luxury Diamond Choker Set (18K White Gold)</h3>
+                        <div class="price-comparison-box">
+                            <div class="comp-row current-selection"><span>Original:</span><span class="comp-val">Rs. 320,000</span></div>
+                            <div class="comp-row"><span>Semi Precious:</span><span>Rs. 65,000</span></div>
+                            <div class="comp-row"><span>Artificial:</span><span>Rs. 12,000</span></div>
+                        </div>
+                        <div class="product-card-price">Rs. 320,000</div>
+                        <button type="button" class="btn btn-gold-outline add-to-cart-trigger">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN 5: LUXURY DIAMOND CHOKER (SEMI PRECIOUS) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item-element" data-category="necklaces" data-jewelry-type="semi-precious">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=500&auto=format&fit=crop&q=80" class="product-card-img" alt="Diamond Choker Silver">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta-tags">
+                            <span class="tag-category">Necklaces</span>
+                            <span class="badge-type badge-semi-precious">Semi Precious</span>
+                        </div>
+                        <h3 class="product-card-title">Luxury Choker Set (Premium Grade Moissanite)</h3>
+                        <div class="price-comparison-box">
+                            <div class="comp-row"><span>Original:</span><span>Rs. 320,000</span></div>
+                            <div class="comp-row current-selection"><span>Semi Precious:</span><span class="comp-val">Rs. 65,000</span></div>
+                            <div class="comp-row"><span>Artificial:</span><span>Rs. 12,000</span></div>
+                        </div>
+                        <div class="product-card-price">Rs. 65,000</div>
+                        <button type="button" class="btn btn-gold-outline add-to-cart-trigger">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN 5: LUXURY DIAMOND CHOKER (ARTIFICIAL) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item-element" data-category="necklaces" data-jewelry-type="artificial">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=500&auto=format&fit=crop&q=80" class="product-card-img" alt="Diamond Choker Alloy">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta-tags">
+                            <span class="tag-category">Necklaces</span>
+                            <span class="badge-type badge-artificial">Artificial</span>
+                        </div>
+                        <h3 class="product-card-title">Luxury Style Choker Set (Rhinestone Polish)</h3>
+                        <div class="price-comparison-box">
+                            <div class="comp-row"><span>Original:</span><span>Rs. 320,000</span></div>
+                            <div class="comp-row"><span>Semi Precious:</span><span>Rs. 65,000</span></div>
+                            <div class="comp-row current-selection"><span>Artificial:</span><span class="comp-val">Rs. 12,000</span></div>
+                        </div>
+                        <div class="product-card-price">Rs. 12,000</div>
+                        <button type="button" class="btn btn-gold-outline add-to-cart-trigger">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <small>&copy; 2026 Aura Jewelry. All rights reserved.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            
+            function updateNavbarBadge() {
+                let cart = JSON.parse(localStorage.getItem('aura_cart')) || [];
+                let totalCount = 0;
+                cart.forEach(item => {
+                    totalCount += item.quantity;
+                });
+                $('.cart-navbar-badge').text(totalCount);
+            }
+
+            updateNavbarBadge();
+
+            function filterProducts() {
+                let chosenCategory = $('#categoryFilterGroup .filter-btn.active').data('filter');
+                let chosenType = $('#typeFilterGroup .filter-btn.active').data('type-filter');
+
+                $('.product-item-element').stop().fadeOut(200).promise().done(function() {
+                    $('.product-item-element').each(function() {
+                        let itemCategory = $(this).data('category');
+                        let itemType = $(this).data('jewelry-type');
+
+                        let matchCategory = (chosenCategory === 'all' || chosenCategory === itemCategory);
+                        let matchType = (chosenType === 'all' || chosenType === itemType);
+
+                        if (matchCategory && matchType) {
+                            $(this).fadeIn(200);
+                        }
+                    });
+                });
+            }
+
+            $('#categoryFilterGroup .filter-btn').on('click', function() {
+                $('#categoryFilterGroup .filter-btn').removeClass('active');
+                $(this).addClass('active');
+                filterProducts();
+            });
+
+            $('#typeFilterGroup .filter-btn').on('click', function() {
+                $('#typeFilterGroup .filter-btn').removeClass('active');
+                $(this).addClass('active');
+                filterProducts();
+            });
+
+            $('.add-to-cart-trigger').on('click', function(e) {
+                e.preventDefault();
+                
+                let productCard = $(this).closest('.product-card'); 
+                let productImg = productCard.find('.product-card-img').attr('src');
+                let productTitle = productCard.find('.product-card-title').text().trim();
+                let priceText = productCard.find('.product-card-price').text();
+                
+                let productPrice = parseInt(priceText.replace(/[^0-9]/g, ''));
+
+                let targetProduct = {
+                    image: productImg,
+                    title: productTitle,
+                    price: productPrice,
+                    quantity: 1
+                };
+
+                let cart = JSON.parse(localStorage.getItem('aura_cart')) || [];
+                let existingItemIndex = cart.findIndex(item => item.title === targetProduct.title);
+
+                if (existingItemIndex > -1) {
+                    cart[existingItemIndex].quantity += 1;
+                } else {
+                    cart.push(targetProduct);
+                }
+
+                localStorage.setItem('aura_cart', JSON.stringify(cart));
+                updateNavbarBadge();
+                
+                alert(`"${productTitle}" added to your cart!`);
+            });
+        });
+    </script>
+</body>
+</html>

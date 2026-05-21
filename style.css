@@ -1,0 +1,122 @@
+ body {
+            --primary-gold: #D4AF37;
+            --dark-bg: #000000; /* Fully Black */
+            --card-bg: #111111; /* Sleek dark grey for card depth */
+            
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg) !important; /* Forced Black Background */
+            color: #ffffff;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: var(--dark-bg) !important;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .navbar-brand, .nav-link, .navbar-icon {
+            color: #fff !important;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .navbar-icon:hover {
+            color: var(--primary-gold) !important;
+        }
+
+        /* Carousel Styling */
+        .carousel-item img {
+            height: 88vh;
+            object-fit: cover;
+            filter: brightness(50%); 
+        }
+        .carousel-caption {
+            bottom: 20%;
+        }
+        .carousel-caption h1 {
+            color: var(--primary-gold) !important; /* Golden Heading */
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* Product Section & Headings */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            color: var(--primary-gold) !important; /* Golden Heading */
+        }
+
+        /* Product Cards modified for Luxury Black Theme */
+        .card {
+            background-color: var(--card-bg) !important;
+            border: 1px solid #222 !important;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-gold) !important;
+        }
+        .card-img-top {
+            height: 250px;
+            object-fit: cover;
+        }
+        .card-title {
+            font-weight: 600;
+            color: #ffffff !important;
+        }
+        .card-text.text-muted {
+            color: #aaaaaa !important;
+        }
+        .price {
+            color: var(--primary-gold) !important;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .btn-gold {
+            background-color: var(--primary-gold) !important;
+            color: #000000 !important; 
+            font-weight: 600;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+        .btn-gold:hover {
+            background-color: #f1c40f !important;
+            color: #000000 !important;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: var(--dark-bg) !important;
+            color: #bbb;
+            padding: 3rem 0 1rem 0;
+            border-top: 1px solid #1a1a1a;
+        }
+        footer h5 {
+            color: var(--primary-gold) !important; /* Golden Heading */
+            font-weight: 500;
+        }
+        footer .text {
+            color: #bbb;
+        }
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: var(--primary-gold) !important;
+        }
+
+        /* Social Icons */
+        .social-icons a {
+            color: #bbb;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            display: inline-block;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .social-icons a:hover {
+            color: var(--primary-gold) !important;
+            transform: translateY(-3px);
+        }
